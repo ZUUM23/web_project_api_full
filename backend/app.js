@@ -9,7 +9,9 @@ const auth = require('./middlewares/auth.js')
 
 
 
-
+ app.get("/health",(req, res)=>{
+  res.status(200).json({success:true, data:{status:"ok"}, error:null})
+})
 const app = express();
 const PORT = 3000;
 mongoose.connect('mongodb://localhost:27017/aroundb')
