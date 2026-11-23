@@ -6,7 +6,7 @@ const usuarios = require('./routes/users');
 const { createUser,login} = require('./controllers/user.js');
 const {  activityLogger, activityLoggerError} = require('./middlewares/logger.js')
 const auth = require('./middlewares/auth.js')
-
+var cors = require('cors');
 
 
  app.get("/health",(req, res)=>{
@@ -25,6 +25,9 @@ app.post('/signin', login);
 app.post('/signup', createUser);
 
 
+
+app.use(cors());
+app.options('https://web-project-api-full-liard-psi.vercel.app', cors());
 
 
 app.use(auth);
