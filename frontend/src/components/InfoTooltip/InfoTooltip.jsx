@@ -1,5 +1,5 @@
 import {  useState } from "react";
-import "../../blocks/InfoTooltip.css"
+import "../../blocks/infoTooltip.css"
 import good from "../../images/Union.png"
 import cerrar from "../../images/cerrar.png"
 // import buttonX from "../../images/Close Icon.png"
