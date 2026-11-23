@@ -3,7 +3,7 @@
 const baseUrl = import.meta.env.VITE_baseUrl
 function registerUser(email ,  password) {
   
- return fetch( '${baseUrl}/v1/signup', {
+ return fetch( `${baseUrl}/v1/signup`, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ email: email , password:  password })
@@ -15,7 +15,7 @@ function registerUser(email ,  password) {
 }
 
   function authorize(email, password) {
-  return fetch("${baseUrl}/v1/signin", {
+  return fetch(`${baseUrl}/v1/signin`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),
@@ -28,7 +28,7 @@ function registerUser(email ,  password) {
 
 const checkToken = (token)=> {
  
-  return fetch("${baseUrl}/v1/users/me", {
+  return fetch(`${baseUrl}/v1/users/me` , {
     method: "GET",
     headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
   }).then((res) =>{ if (res.ok) {
