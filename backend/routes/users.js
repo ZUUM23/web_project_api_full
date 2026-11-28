@@ -1,7 +1,7 @@
 const express = require('express');
 const {celebrate,Joi  }= require('celebrate')
 const {getUser,getCurrentUserById , updateProfile, updateAvatar} = require('../controllers/user.js');
-const { validateURL } = require('../utils/validators.js')
+const {validateURL}= require("../utils/validator.js")
 const usuarios = express.Router();
 
 usuarios.get('/', getUser);
