@@ -7,11 +7,11 @@ const { createUser,login} = require('./controllers/user.js');
 const {  activityLogger, activityLoggerError} = require('./middlewares/logger.js')
 const auth = require('./middlewares/auth.js')
 var cors = require('cors');
+const corsOptions = process.env.BASE_URL || "http://localhost:3001"
 
-
- app.get("/health",(req, res)=>{
-  res.status(200).json({success:true, data:{status:"ok"}, error:null})
-})
+//  app.get("/health",(req, res)=>{
+//   res.status(200).json({success:true, data:{status:"ok"}, error:null})
+// })
 const app = express();
 const PORT = 3000;
 mongoose.connect('mongodb://localhost:27017/aroundb')
@@ -26,8 +26,8 @@ app.post('/signup', createUser);
 
 
 
-app.use(cors());
-app.options('https://web-project-api-full-liard-psi.vercel.app', cors());
+app.use(cors(corsOptions));
+
 
 
 app.use(auth);
