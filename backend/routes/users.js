@@ -5,6 +5,7 @@ const {validateURL}= require("../utils/validator.js")
 const usuarios = express.Router();
 
 usuarios.get('/', getUser);
+usuarios.get('/me', getCurrentUserById)
 usuarios.get('/:id', getCurrentUserById);
 usuarios.patch('/me',celebrate({
   body: Joi.object().keys({

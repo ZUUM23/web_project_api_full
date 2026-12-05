@@ -107,17 +107,23 @@ const handleSignOut =()=>{
 }
     
  
- useEffect(()=>{
+useEffect(() => {
   const token = localStorage.getItem("token");
-   if (!token) return;
+  if (!token) return;
+
   checkToken(token)
     .then((res) => {
-      setEmail(res.data.email);
+      const userEmail = res.data?.email || res.email || "";
+      setEmail(userEmail);
       setIsLoggedIn(true);
       navigate("/", { replace: true });
     })
-    .catch((error) => {console.error(error); setIsSuccess(false)});
-},[])
+    .catch((error) => {
+      console.error(error);
+      localStorage.removeItem("token");
+      setIsLoggedIn(false);
+    });
+}, [navigate]);
 
   
   return (

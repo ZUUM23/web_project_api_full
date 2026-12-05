@@ -12,3 +12,4 @@ backend web-project-api-full-3c84.vercel.app
 una pagina web resposiva con su propio servidor y varidad de funcionalidades como un register/login funcionales un apartado de crear tarjetas con un borrador y boton de like, aparte de eso tiene la fincionalida de editar el perfil y guardando(email, password)los registros(login) en monggose
 
 ### manuel alejandro fernadez f
+[ya funciona](image.png)

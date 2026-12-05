@@ -21,20 +21,21 @@ mongoose.connect('mongodb://localhost:27017/aroundb')
 
 app.use(express.json())
 app.use(activityLogger)
-app.post('/signin', login);
-app.post('/signup', createUser);
-
-
-
 app.use(cors(corsOptions));
+app.post('/v1/signin', login);
+app.post('/v1/signup', createUser);
+
+
+
+
 
 
 
 app.use(auth);
 
 
-app.use('/cards', cards);
-app.use('/users', usuarios);
+app.use('/v1/cards', cards);
+app.use('/v1/users', usuarios);
 
 app.use((req, res) => { res.status(404).send({ message: 'Recurso solicitado no encontrado' }); });
 app.use(activityLoggerError)
