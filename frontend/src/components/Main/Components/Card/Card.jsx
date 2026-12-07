@@ -7,12 +7,13 @@ export default function Card({
   handleCardLike,
   handleCardDelete,
 }) {
-  const { name, link, isLiked, owner } = card;
+  const { name, link, owner } = card;
   const { currentUser } = useContext(CurrentUserContext);
   const imagePopup = {
     children: <ImagePopup card={card} />,
   };
   const isOwner = currentUser._id === owner;
+  const isLiked = card.likes?.some((id) => id === currentUser._id);
   const cardLikeButtonClassName = `card__like-button ${
     isLiked ? "card__like-button_is-active" : ""
   }`;
