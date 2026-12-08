@@ -64,7 +64,7 @@ function App() {
       .catch((error) => {
         console.error(error);
       });
-  }, []);
+  }, [login]);
   console.log("avatar actual:", currentUser?.avatar, currentUser);
   function handleOpenPopup(nextPopup) {
     setPopup(nextPopup);
@@ -154,13 +154,19 @@ function App() {
         navigate("/", { replace: true });
         setEmail(email);
       })
-      .catch((error) => console.error(error));
+      .catch((error) => {console.error(error)
+        setIsSuccess(false);
+        setIsInfoTooltipOpen(true);
+      });
   }
 
   const handleSignOut = () => {
     setIsLoggedIn(false);
     localStorage.removeItem("token");
+    setCards([])
+    setCurrentUser(null)
     navigate("/signin");
+
   };
   if (isCheckinAuth) {
     return <div className="loader"></div>;

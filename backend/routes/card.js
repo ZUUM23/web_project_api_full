@@ -1,8 +1,13 @@
 const express = require('express');
 
-const { getCards, createCard ,deleteCars , cardLike, cardLikeRemove } = require('../controllers/card.js');
-
 const cards = express.Router();
+const {
+  getCards,
+  createCard,
+  deleteCars,
+  cardLike,
+  cardLikeRemove,
+} = require('../controllers/card');
 
 cards.get('/', getCards);
 cards.post('/', createCard);

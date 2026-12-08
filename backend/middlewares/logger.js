@@ -1,5 +1,6 @@
-const  winston = require('winston')
-const   expressWinston = require('express-winston')
+const winston = require('winston');
+const expressWinston = require('express-winston');
+
 const activityLogger = expressWinston.logger({
   transports: [
     new winston.transports.File({ filename: 'request.log' }),
@@ -12,8 +13,6 @@ const activityLoggerError = expressWinston.errorLogger({
     new winston.transports.File({ filename: 'error.log' }),
   ],
   format: winston.format.json(),
+});
 
-})
-
-
-module.exports = { activityLogger, activityLoggerError }
+module.exports = { activityLogger, activityLoggerError };
