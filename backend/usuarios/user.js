@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema({
   },
   avatar: {
     type: String,
-    default: 'https://example.com/images/avatar.jpg',
+    default: 'https://i.pinimg.com/236x/1d/ca/bf/1dcabf9331384532e92def080c2fa5e0.jpg',
     validate: {
       validator(v) {
         return avatarRegex.test(v);

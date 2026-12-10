@@ -101,23 +101,30 @@ class Api {
     }
     return Promise.reject(`Error: ${res.status}`);
   }
+  _getHeaders() {
+  const token = localStorage.getItem("token");
+  return {
+    ...this._headers,
+    Authorization: `Bearer ${token}`,
+  };
+}
 
   getInitialCards() {
     return fetch(`${this._baseUrl}/cards`, {
       method: "GET",
-      headers: this._headers,
+      headers: this._getHeaders()
     }).then(this._checkValidityApi);
   }
   getUserInfo() {
     return fetch(`${this._baseUrl}/users/me`, {
       method: "GET",
-      headers: this._headers,
+     headers: this._getHeaders()
     }).then(this._checkValidityApi);
   }
   profileUpdateUser(items) {
     return fetch(`${this._baseUrl}/users/me`, {
       method: "PATCH",
-      headers: this._headers,
+      headers: this._getHeaders(),
 
       body: JSON.stringify({
         name: items.name,
@@ -128,7 +135,7 @@ class Api {
   addSendLetter(addCard) {
     return fetch(`${this._baseUrl}/cards`, {
       method: "POST",
-      headers: this._headers,
+      headers: this._getHeaders(),
       body: JSON.stringify({
         name: addCard.name,
         link: addCard.link,
@@ -138,7 +145,7 @@ class Api {
   deleteCardsApi(cardId) {
     return fetch(`${this._baseUrl}/cards/${cardId}`, {
       method: "DELETE",
-      headers: this._headers,
+      headers: this._getHeaders(),
     }).then(this._checkValidityApi);
   }
   // likeCardApi(cardId) {
@@ -156,7 +163,7 @@ class Api {
     }
     return fetch(`${this._baseUrl}/cards/${cardId}/likes`, {
       method: method,
-      headers: this._headers,
+    headers: this._getHeaders(),
     }).then(this._checkValidityApi);
   }
   // removeLike(cardId) {
@@ -168,7 +175,7 @@ class Api {
   updateProfilePicture(photo) {
     return fetch(`${this._baseUrl}/users/me/avatar`, {
       method: "PATCH",
-      headers: this._headers,
+      headers: this._getHeaders(),
       body: JSON.stringify({
         avatar: photo.avatar,
       }),

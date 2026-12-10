@@ -36,10 +36,9 @@
 }
 .InfoTooltip__button{
     position: absolute;
-    
     top: -33px;
     right: -30PX;
-     background: transparent url("../../images/close.svg") center no-repeat;
+   background: transparent url("../images/close.svg") center no-repeat;
      width: 40px;
     height: 40px;
     border: none;
