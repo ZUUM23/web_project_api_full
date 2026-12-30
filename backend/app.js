@@ -40,5 +40,5 @@ app.use('/v1/users', usuarios);
 app.use((req, res) => { res.status(404).send({ message: 'Recurso solicitado no encontrado' }); });
 app.use(activityLoggerError)
 app.use(errorHandler)
-app.listen(PORT, () => { console.log(`Servidor corriendo en el puerto ${PORT}`); });
+app.listen(PORT, () => { console.log(`Servidor corriendo en el puerto http://localhost:${PORT}`); });
 

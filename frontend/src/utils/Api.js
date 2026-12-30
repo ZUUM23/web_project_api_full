@@ -85,9 +85,9 @@ class Api {
   }
 }
 const api = new Api({
-  baseUrl: "https://around-api.es.tripleten-services.com/v1",
+  baseUrl: "http://localhost:3001",
   headers: {
-    authorization: "b5941826-d91b-40a9-a09f-703968f12f07",
+   
     "Content-Type": "application/json",
   },
 });
