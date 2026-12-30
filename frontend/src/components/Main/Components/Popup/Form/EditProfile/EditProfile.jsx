@@ -5,20 +5,40 @@ export default function EditProfile() {
   const userContext = useContext(CurrentUserContext);
   const { currentUser, handleUpdateUser } = userContext; // Obtiene el objeto currentUser
 
-  const [name, setName] = useState(currentUser.name);
-  const [description, setDescription] = useState(currentUser.about);
+  // const [name, setName] = useState(currentUser.name);
+  // const [description, setDescription] = useState(currentUser.about);
+  const [isValid, setIsValid] = useState(false);
+  const [value, setValue] = useState({
+    name: "",
+    description: "",
+  });
+  const [error, setError] = useState({
+    name: "",
+    description: "",
+  });
 
-  const handleNameChange = (event) => {
-    setName(event.target.value); //
-  };
+  function handleChange(event) {
+    console.log(event);
 
-  const handleDescriptionChange = (event) => {
-    setDescription(event.target.value);
-  };
+    const input = event.target;
+    // const { name, value, validationMessage, form } = event;
+    setValue((previous) => ({
+      ...previous,
+      [input.name]: input.value,
+    }));
+
+    setError((previous) => ({
+      ...previous,
+      [input.name]: input.validationMessage,
+    }));
+
+    setIsValid(input.form.checkValidity());
+  }
+
   const handleSubmit = (event) => {
     event.preventDefault(); // Evita el comportamiento predeterminado del envío de formularios
 
-    handleUpdateUser({ name, about: description }); // Actualiza la información del usuario
+    handleUpdateUser({ name: value.name, about: value.description }); // Actualiza la información del usuario
   };
 
   return (
@@ -35,14 +55,16 @@ export default function EditProfile() {
           id="owner-name"
           maxLength="40"
           minLength="2"
-          name="userName"
+          name="name"
           placeholder="Nombre"
-          required
           type="text"
-          value={name} // Vincula name con la entrada
-          onChange={handleNameChange} // Agrega el controlador onChange
+          required
+          value={value.name} // Vincula name con la entrada
+          onChange={handleChange} // Agrega el controlador onChange
         />
-        <span className="popup__error" id="owner-name-error"></span>
+        <span className="popup__error" id="owner-name-error">
+          {error.name}
+        </span>
       </label>
       <label className="popup__label">
         <input
@@ -50,16 +72,22 @@ export default function EditProfile() {
           id="owner-description"
           maxLength="200"
           minLength="2"
-          name="userDescription"
+          name="description"
           placeholder="Acerca de mí"
           required
           type="text"
-          value={description} // Vincula description con la entrada
-          onChange={handleDescriptionChange} // Agrega el controlador onChange
+          value={value.description} // Vincula description con la entrada
+          onChange={handleChange} // Agrega el controlador onChange
         />
-        <span className="popup__error" id="owner-description-error"></span>
+        <span className="popup__error" id="owner-description-error">
+          {error.description}
+        </span>
       </label>
-      <button className="button popup__button" type="submit">
+      <button
+        className="button popup__button"
+        type="submit"
+        disabled={!isValid}
+      >
         Save
       </button>
     </form>

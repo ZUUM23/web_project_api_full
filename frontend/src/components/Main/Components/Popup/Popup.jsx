@@ -8,7 +8,7 @@ export default function Popup({ onClose, name, children }) {
       >
         <button
           aria-label="Close modal"
-          className="popup__close"
+          className="popup__close popup__close-button"
           type="button"
           onClick={onClose}
         />

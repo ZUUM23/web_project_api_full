@@ -1,22 +1,32 @@
-const user = require("../controllers/user")
-const  dotenv = require( 'dotenv')
-const jwt = require( 'jsonwebtoken')
+const jwt = require('jsonwebtoken');
 
-dotenv.config()
-const auth =(async(req, res, next) => {
- 
-     try {
-        const authorization = req.headers.authorization
-        const token = authorization.replace('Bearer ', '')
-        if(!token){
-            return res.status(403).json({ message: 'Autorización requerida' })
-        }
-        const payload = await jwt.verify(token, process.env.JWT_SECRET)
-           req.user = payload
-          payload
-     } catch (error) {
-         return res.status(403).json({message:"lo siento intenta nuevamente"})
-     }
-  next();
-});
+const auth = (req, res, next) => {
+  try {
+    const { authorization } = req.headers;
+
+    if (!authorization || !authorization.startsWith('Bearer ')) {
+      return res.status(401).json({ message: 'Autorización requerida' });
+    }
+
+    const token = authorization.replace('Bearer ', '').trim();
+    if (!token) {
+      return res.status(401).json({ message: 'Autorización requerida' });
+    }
+
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+      return res
+        .status(500)
+        .json({ message: 'Falta configurar JWT_SECRET en el servidor' });
+    }
+
+    const payload = jwt.verify(token, secret);
+    req.user = payload;
+
+    return next();
+  } catch (error) {
+    return res.status(401).json({ message: 'Token inválido o expirado' });
+  }
+};
+
 module.exports = auth;

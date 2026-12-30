@@ -1,0 +1,14 @@
+.loader {
+  width: 70px;
+  height: 70px;
+  border-radius: 50px;
+  border: solid rgb(0, 0, 0);
+  border-top-color: transparent;
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360seg);
+  }
+}

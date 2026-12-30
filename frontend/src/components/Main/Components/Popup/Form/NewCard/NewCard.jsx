@@ -3,12 +3,39 @@ import CurrentUserContext from "../../../../../../contexts/CurrentUserContext";
 
 export default function NewCard() {
   const { handleAddPlaceSubmit } = useContext(CurrentUserContext);
-  const [name, setName] = useState("");
-  const [link, setLink] = useState("");
+  // const [name, setName] = useState("");
+  // const [link, setLink] = useState("");
+  const [isValid, setIsValid] = useState(false);
+  const [value, setValue] = useState({
+    name: "",
+    link: "",
+  });
+  const [error, setError] = useState({
+    name: "",
+    link: "",
+  });
+
+  function handleChange(event) {
+    console.log(event);
+
+    const input = event.target;
+    // const { name, value, validationMessage, form } = event;
+    setValue((previous) => ({
+      ...previous,
+      [input.name]: input.value,
+    }));
+
+    setError((previous) => ({
+      ...previous,
+      [input.name]: input.validationMessage,
+    }));
+
+    setIsValid(input.form.checkValidity());
+  }
 
   function handleSubmit(event) {
     event.preventDefault();
-    handleAddPlaceSubmit({ name, link });
+    handleAddPlaceSubmit({ name: value.name, link: value.link });
   }
 
   return (
@@ -29,10 +56,12 @@ export default function NewCard() {
           placeholder="Title"
           required
           type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
+          value={value.name}
+          onChange={handleChange}
         />
-        <span className="popup__error" id="card-name-error"></span>
+        <span className="popup__error" id="card-name-error">
+          {error.name}
+        </span>
       </label>
       <label className="popup__field">
         <input
@@ -42,12 +71,18 @@ export default function NewCard() {
           placeholder="Image link"
           required
           type="url"
-          value={link}
-          onChange={(e) => setLink(e.target.value)}
+          value={value.link}
+          onChange={handleChange}
         />
-        <span className="popup__error" id="card-link-error"></span>
+        <span className="popup__error" id="card-link-error">
+          {error.link}
+        </span>
       </label>
-      <button className="button popup__button" type="submit">
+      <button
+        className="button popup__button"
+        type="submit"
+        disabled={!isValid}
+      >
         Guardar
       </button>
     </form>
